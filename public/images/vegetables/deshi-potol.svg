@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#F0FDF4"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </radialGradient>
+    <linearGradient id="potol" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#86EFAC"/>
+      <stop offset="50%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="122" cy="156" rx="72" ry="11" fill="#14532D" opacity="0.12"/>
+  <!-- Potol 1 -->
+  <ellipse cx="96" cy="96" rx="50" ry="24" transform="rotate(-24 96 96)" fill="url(#potol)"/>
+  <path d="M56 108 C78 90 110 76 136 78" stroke="#DCFCE7" stroke-width="2.5" stroke-dasharray="6 4" stroke-opacity="0.65"/>
+  <path d="M62 118 C86 104 114 92 140 86" stroke="#DCFCE7" stroke-width="2.5" stroke-dasharray="5 4" stroke-opacity="0.55"/>
+  <!-- Potol 2 -->
+  <ellipse cx="144" cy="126" rx="48" ry="23" transform="rotate(14 144 126)" fill="url(#potol)"/>
+  <path d="M102 114 C130 116 160 124 186 136" stroke="#DCFCE7" stroke-width="2.5" stroke-dasharray="6 4" stroke-opacity="0.65"/>
+  <path d="M98 124 C126 128 156 136 182 144" stroke="#BBF7D0" stroke-width="2" stroke-dasharray="5 4" stroke-opacity="0.5"/>
+  <!-- Tiny tips -->
+  <circle cx="51" cy="116" r="3" fill="#166534"/>
+  <circle cx="141" cy="76" r="3" fill="#166534"/>
+  <circle cx="190" cy="138" r="3" fill="#166534"/>
+</svg>

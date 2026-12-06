@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#F0FDF4"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </radialGradient>
+    <radialGradient id="puiLeaf" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="65%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="120" cy="162" rx="60" ry="10" fill="#14532D" opacity="0.12"/>
+  <!-- Thick succulent vine stems -->
+  <path d="M74 148 C96 122 114 96 146 58" stroke="#22C55E" stroke-width="8" stroke-linecap="round"/>
+  <path d="M98 152 C116 128 134 106 164 76" stroke="#16A34A" stroke-width="7" stroke-linecap="round"/>
+  <!-- Heart-shaped fleshy Pui leaves -->
+  <path d="M96 98 C66 86 60 54 84 44 C106 38 122 66 108 94 Z" fill="url(#puiLeaf)"/>
+  <path d="M138 66 C126 36 146 20 168 30 C186 40 176 68 144 74 Z" fill="url(#puiLeaf)"/>
+  <path d="M126 116 C144 90 182 88 188 112 C192 134 156 146 128 126 Z" fill="#15803D"/>
+  <path d="M96 132 C62 138 48 114 62 96 C78 86 102 104 102 128 Z" fill="#16A34A"/>
+  <path d="M88 56 L102 88 M158 38 L144 68 M174 114 L136 120" stroke="#DCFCE7" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/>
+</svg>

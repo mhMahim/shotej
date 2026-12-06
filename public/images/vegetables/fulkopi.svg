@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </radialGradient>
+    <radialGradient id="floret" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="120" cy="162" rx="68" ry="11" fill="#0F172A" opacity="0.1"/>
+  <!-- Outer green wrapper leaves -->
+  <path d="M62 118 C46 94 56 64 78 66 L94 146 C76 144 68 134 62 118 Z" fill="#16A34A"/>
+  <path d="M178 118 C194 94 184 64 162 66 L146 146 C164 144 172 134 178 118 Z" fill="#15803D"/>
+  <path d="M76 138 C98 156 142 156 164 138 L152 114 L88 114 Z" fill="#22C55E"/>
+  <!-- White florets dome -->
+  <circle cx="96" cy="96" r="26" fill="url(#floret)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="144" cy="96" r="26" fill="url(#floret)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="120" cy="72" r="28" fill="url(#floret)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="120" cy="108" r="28" fill="url(#floret)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="84" cy="76" r="20" fill="url(#floret)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="156" cy="76" r="20" fill="url(#floret)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <!-- Subtle curd dimples -->
+  <circle cx="114" cy="68" r="4" fill="#E2E8F0"/>
+  <circle cx="128" cy="74" r="3.5" fill="#E2E8F0"/>
+  <circle cx="102" cy="96" r="3.5" fill="#E2E8F0"/>
+  <circle cx="136" cy="96" r="4" fill="#E2E8F0"/>
+  <circle cx="120" cy="112" r="4" fill="#E2E8F0"/>
+</svg>

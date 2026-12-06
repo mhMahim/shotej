@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#F0FDF4"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </radialGradient>
+    <linearGradient id="korola" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="55%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#14532D"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="122" cy="160" rx="70" ry="11" fill="#14532D" opacity="0.12"/>
+  <!-- Back Korola -->
+  <path d="M116 48 C134 38 158 58 172 92 C184 120 176 144 162 146 C146 148 128 122 116 90 C106 64 108 52 116 48 Z" fill="#15803D"/>
+  <!-- Front Korola -->
+  <path d="M62 84 C74 68 106 72 134 94 C160 114 166 138 150 148 C134 156 102 144 78 122 C58 104 54 94 62 84 Z" fill="url(#korola)"/>
+  <!-- Bumpy ridges -->
+  <circle cx="80" cy="96" r="6" fill="#22C55E"/>
+  <circle cx="98" cy="106" r="6.5" fill="#4ADE80"/>
+  <circle cx="116" cy="118" r="6.5" fill="#22C55E"/>
+  <circle cx="134" cy="130" r="6" fill="#4ADE80"/>
+  <circle cx="94" cy="86" r="5" fill="#4ADE80"/>
+  <circle cx="114" cy="98" r="5.5" fill="#22C55E"/>
+  <circle cx="132" cy="110" r="5" fill="#4ADE80"/>
+  <circle cx="144" cy="92" r="5" fill="#22C55E"/>
+  <circle cx="156" cy="112" r="5.5" fill="#4ADE80"/>
+  <!-- Stem tips -->
+  <path d="M62 84 L48 74 M116 48 L108 34" stroke="#4D7C0F" stroke-width="4" stroke-linecap="round"/>
+</svg>

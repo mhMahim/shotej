@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#F7FEE7"/>
+      <stop offset="100%" stop-color="#ECFCCB"/>
+    </radialGradient>
+    <linearGradient id="okra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84CC16"/>
+      <stop offset="55%" stop-color="#4D7C0F"/>
+      <stop offset="100%" stop-color="#365314"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="120" cy="160" rx="70" ry="10" fill="#365314" opacity="0.12"/>
+  <!-- Pod 1 -->
+  <path d="M72 42 L84 44 L76 146 C74 152 68 152 68 144 L64 56 Z" fill="url(#okra)"/>
+  <path d="M73 48 L71 138" stroke="#D9F99D" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Pod 2 (angled center) -->
+  <path d="M114 34 L128 38 L108 150 C105 157 98 156 98 148 L104 48 Z" fill="url(#okra)"/>
+  <path d="M117 44 L104 142" stroke="#D9F99D" stroke-width="2.2" stroke-opacity="0.5"/>
+  <!-- Pod 3 -->
+  <path d="M158 46 L172 52 L144 150 C140 157 133 155 134 147 L146 58 Z" fill="url(#okra)"/>
+  <path d="M160 56 L140 142" stroke="#D9F99D" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Stems -->
+  <path d="M74 42 L75 30 M120 35 L123 22 M164 48 L168 36" stroke="#65A30D" stroke-width="5" stroke-linecap="round"/>
+</svg>

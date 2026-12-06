@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="120" cy="164" rx="58" ry="10" fill="#065F46" opacity="0.12"/>
+  <path d="M104 156 L100 84 M116 158 L118 68 M128 158 L134 76 M136 156 L146 92" stroke="#34D399" stroke-width="4" stroke-linecap="round"/>
+  <rect x="99" y="136" width="42" height="8" rx="4" fill="#059669"/>
+  <!-- Slender arrowhead-style kolmi leaves -->
+  <path d="M100 86 L62 56 L82 48 L106 78 Z" fill="#10B981"/>
+  <path d="M118 70 L108 24 L126 24 L126 70 Z" fill="#059669"/>
+  <path d="M134 78 L166 40 L176 54 L140 84 Z" fill="#10B981"/>
+  <path d="M104 108 L54 96 L64 80 L106 98 Z" fill="#047857"/>
+  <path d="M142 96 L188 86 L186 104 L140 106 Z" fill="#059669"/>
+  <path d="M112 96 L84 68 L96 60 L118 88 Z" fill="#34D399"/>
+  <path d="M128 96 L154 64 L164 74 L134 102 Z" fill="#16A34A"/>
+</svg>

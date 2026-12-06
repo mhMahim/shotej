@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFF5F5"/>
+      <stop offset="100%" stop-color="#FEE2E2"/>
+    </radialGradient>
+    <radialGradient id="tom1" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FF6B6B"/>
+      <stop offset="55%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </radialGradient>
+    <radialGradient id="tom2" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#F87171"/>
+      <stop offset="55%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="122" cy="158" rx="74" ry="12" fill="#7F1D1D" opacity="0.14"/>
+  <!-- Back tomato -->
+  <circle cx="152" cy="100" r="40" fill="url(#tom2)"/>
+  <path d="M152 60 C144 50 134 54 134 54 C142 58 146 62 150 66 C154 62 162 58 170 56 C162 50 156 54 152 60 Z" fill="#16A34A"/>
+  <!-- Front main tomato -->
+  <ellipse cx="96" cy="112" rx="48" ry="44" fill="url(#tom1)"/>
+  <!-- Glossy shine -->
+  <ellipse cx="76" cy="92" rx="12" ry="7" transform="rotate(-25 76 92)" fill="#FFFFFF" opacity="0.4"/>
+  <ellipse cx="136" cy="84" rx="8" ry="5" transform="rotate(-25 136 84)" fill="#FFFFFF" opacity="0.3"/>
+  <!-- Calyx stem star -->
+  <path d="M96 68 L94 52 C94 52 99 50 100 54 L99 68 L114 60 L106 72 L120 78 L104 78 L108 90 L96 80 L84 90 L88 78 L72 76 L86 70 L78 58 Z" fill="#15803D"/>
+</svg>

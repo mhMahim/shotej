@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS public.products (
   weight_tolerance TEXT,
   price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
   discount_price NUMERIC(10, 2) CHECK (discount_price IS NULL OR discount_price >= 0),
-  stock_quantity INTEGER NOT NULL DEFAULT 0 CHECK (stock_quantity >= 0),
+  stock_quantity NUMERIC(10, 2) NOT NULL DEFAULT 0 CHECK (stock_quantity >= 0),
   is_fresh_today BOOLEAN NOT NULL DEFAULT TRUE,
   image_url TEXT,
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
@@ -82,7 +82,7 @@ CREATE TABLE IF NOT EXISTS public.order_items (
   product_id UUID REFERENCES public.products(id) ON DELETE SET NULL,
   product_name TEXT NOT NULL,
   unit_label TEXT NOT NULL,
-  quantity INTEGER NOT NULL CHECK (quantity > 0),
+  quantity NUMERIC(10, 2) NOT NULL CHECK (quantity > 0),
   unit_price NUMERIC(10, 2) NOT NULL CHECK (unit_price >= 0),
   total_price NUMERIC(10, 2) NOT NULL CHECK (total_price >= 0)
 );
@@ -226,7 +226,7 @@ AS $$
 DECLARE
   v_item JSONB;
   v_product RECORD;
-  v_qty INTEGER;
+  v_qty NUMERIC(10, 2);
   v_unit_price NUMERIC(10, 2);
   v_line_total NUMERIC(10, 2);
   v_subtotal NUMERIC(10, 2) := 0;
@@ -266,7 +266,7 @@ BEGIN
   -- First pass: validate products, stock, and compute authentic subtotal from DB prices
   FOR v_item IN SELECT * FROM jsonb_array_elements(p_items)
   LOOP
-    v_qty := COALESCE((v_item ->> 'quantity')::INTEGER, 0);
+    v_qty := COALESCE((v_item ->> 'quantity')::NUMERIC(10, 2), 0);
     IF v_qty <= 0 THEN
       RAISE EXCEPTION 'Invalid quantity specified.';
     END IF;
@@ -285,7 +285,7 @@ BEGIN
     END IF;
 
     v_unit_price := COALESCE(v_product.discount_price, v_product.price);
-    v_subtotal := v_subtotal + (v_unit_price * v_qty);
+    v_subtotal := v_subtotal + ROUND(v_unit_price * v_qty, 2);
   END LOOP;
 
   -- Free delivery at ৳500+, otherwise ৳40
@@ -331,7 +331,7 @@ BEGIN
   -- Second pass: insert order line items
   FOR v_item IN SELECT * FROM jsonb_array_elements(p_items)
   LOOP
-    v_qty := (v_item ->> 'quantity')::INTEGER;
+    v_qty := (v_item ->> 'quantity')::NUMERIC(10, 2);
 
     SELECT id, name, unit_label, price, discount_price
     INTO v_product
@@ -339,7 +339,7 @@ BEGIN
     WHERE id = (v_item ->> 'product_id')::UUID;
 
     v_unit_price := COALESCE(v_product.discount_price, v_product.price);
-    v_line_total := v_unit_price * v_qty;
+    v_line_total := ROUND(v_unit_price * v_qty, 2);
 
     INSERT INTO public.order_items (
       order_id,

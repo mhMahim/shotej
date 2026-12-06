@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </radialGradient>
+    <linearGradient id="carrot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="55%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="122" cy="160" rx="70" ry="11" fill="#9A3412" opacity="0.14"/>
+  <!-- Green feathery tops -->
+  <path d="M158 58 C170 38 186 30 194 34 M156 58 C176 46 196 48 198 56 M152 54 C158 32 170 20 178 24" stroke="#16A34A" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M132 76 C142 56 158 48 166 52 M130 78 C148 64 168 64 172 72" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+  <!-- Carrot 1 -->
+  <path d="M142 46 C158 42 170 54 162 72 L76 146 C68 152 60 146 66 136 L142 46 Z" fill="url(#carrot)"/>
+  <!-- Carrot 2 -->
+  <path d="M120 68 C134 66 144 78 136 94 L56 152 C48 156 42 150 48 142 L120 68 Z" fill="#F97316"/>
+  <!-- Carrot lines -->
+  <path d="M134 68 L142 78 M112 88 L120 98 M92 108 L98 116" stroke="#9A3412" stroke-width="2" stroke-opacity="0.38" stroke-linecap="round"/>
+  <!-- Slices -->
+  <circle cx="164" cy="138" r="16" fill="#FB923C" stroke="#EA580C" stroke-width="2.5"/>
+  <circle cx="164" cy="138" r="7" fill="#FDBA74"/>
+</svg>
