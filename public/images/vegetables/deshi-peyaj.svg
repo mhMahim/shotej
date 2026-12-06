@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFF5F7"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </radialGradient>
+    <radialGradient id="onion1" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="55%" stop-color="#9F1239"/>
+      <stop offset="100%" stop-color="#6B0F2B"/>
+    </radialGradient>
+    <radialGradient id="onion2" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="60%" stop-color="#BE123C"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="122" cy="158" rx="70" ry="12" fill="#881337" opacity="0.14"/>
+  <!-- Back onion -->
+  <path d="M150 56 C152 44 156 38 158 34 C160 40 163 46 162 56 C183 66 196 90 192 115 C188 139 167 152 146 150 C126 148 112 132 112 108 C112 84 128 65 150 56 Z" fill="url(#onion1)"/>
+  <path d="M153 60 C166 77 170 112 154 146" stroke="#FDA4AF" stroke-width="1.6" stroke-opacity="0.35" stroke-linecap="round"/>
+  <!-- Front main Deshi Peyaj -->
+  <path d="M98 46 C99 31 102 22 106 18 C109 25 112 34 112 46 C138 56 154 83 150 114 C146 142 124 158 98 158 C72 158 50 140 48 112 C46 82 68 57 98 46 Z" fill="url(#onion2)"/>
+  <path d="M102 51 C83 72 78 114 94 154" stroke="#FFE4E6" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+  <path d="M106 51 C119 74 123 114 109 154" stroke="#FFE4E6" stroke-width="1.6" stroke-opacity="0.28" stroke-linecap="round"/>
+  <ellipse cx="80" cy="86" rx="10" ry="18" transform="rotate(-18 80 86)" fill="#FFF1F2" opacity="0.26"/>
+  <!-- Root tufts -->
+  <path d="M93 157 L90 164 M98 158 L98 166 M103 157 L107 164" stroke="#9F1239" stroke-width="2" stroke-linecap="round"/>
+  <path d="M144 150 L142 156 M149 150 L150 157" stroke="#881337" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

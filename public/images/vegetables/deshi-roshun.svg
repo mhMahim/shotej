@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FAF5FF"/>
+      <stop offset="100%" stop-color="#F3E8FF"/>
+    </radialGradient>
+    <radialGradient id="garlic" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F3E8E2"/>
+      <stop offset="100%" stop-color="#D6C4BC"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="120" cy="158" rx="68" ry="12" fill="#581C87" opacity="0.12"/>
+  <!-- Back garlic bulb -->
+  <path d="M148 56 C150 44 152 36 154 34 C157 42 160 50 160 58 C182 68 192 92 188 118 C184 140 166 150 146 148 C126 146 114 130 116 106 C118 84 130 66 148 56 Z" fill="url(#garlic)" stroke="#D6C4BC" stroke-width="1.5"/>
+  <!-- Front garlic bulb -->
+  <path d="M98 46 C100 30 103 22 106 18 C110 26 112 36 112 46 C140 58 156 86 150 118 C144 144 122 156 96 156 C70 156 50 138 48 110 C46 80 68 58 98 46 Z" fill="url(#garlic)" stroke="#E2D5CF" stroke-width="1.5"/>
+  <!-- Clove lines + subtle purple blush -->
+  <path d="M101 52 C80 78 76 116 86 152" stroke="#C084FC" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+  <path d="M106 52 C104 84 103 120 104 155" stroke="#D8B4FE" stroke-width="1.8" stroke-opacity="0.4" stroke-linecap="round"/>
+  <path d="M111 52 C126 80 128 118 118 152" stroke="#C084FC" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+  <!-- Loose clove -->
+  <path d="M158 136 C168 124 184 128 184 142 C184 154 166 158 154 150 C150 146 152 142 158 136 Z" fill="#FFFDFC" stroke="#D6C4BC" stroke-width="1.5"/>
+</svg>

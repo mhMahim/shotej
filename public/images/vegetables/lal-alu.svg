@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </radialGradient>
+    <radialGradient id="alu1" cx="35%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#DC685A"/>
+      <stop offset="55%" stop-color="#B8443A"/>
+      <stop offset="100%" stop-color="#872B24"/>
+    </radialGradient>
+    <radialGradient id="alu2" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#E47B6E"/>
+      <stop offset="60%" stop-color="#C24D42"/>
+      <stop offset="100%" stop-color="#923029"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="120" cy="158" rx="76" ry="13" fill="#78350F" opacity="0.14"/>
+  <!-- Back potato -->
+  <path d="M116 64 C146 52 186 64 192 96 C198 128 168 148 134 146 C104 144 86 122 92 94 C96 76 104 68 116 64 Z" fill="url(#alu1)"/>
+  <!-- Front main Lal Alu -->
+  <path d="M52 92 C60 66 96 58 124 72 C152 86 156 122 134 144 C112 162 66 158 50 132 C42 118 46 104 52 92 Z" fill="url(#alu2)"/>
+  <!-- Small potato -->
+  <ellipse cx="164" cy="135" rx="30" ry="22" transform="rotate(-14 164 135)" fill="url(#alu2)"/>
+  <!-- Highlights & potato eyes -->
+  <ellipse cx="82" cy="90" rx="16" ry="8" transform="rotate(-22 82 90)" fill="#FDE68A" opacity="0.22"/>
+  <circle cx="96" cy="115" r="2.2" fill="#6E1E19" opacity="0.55"/>
+  <circle cx="118" cy="128" r="1.8" fill="#6E1E19" opacity="0.55"/>
+  <circle cx="72" cy="124" r="1.8" fill="#6E1E19" opacity="0.5"/>
+  <circle cx="152" cy="96" r="2" fill="#6E1E19" opacity="0.5"/>
+  <circle cx="170" cy="134" r="1.8" fill="#6E1E19" opacity="0.5"/>
+</svg>

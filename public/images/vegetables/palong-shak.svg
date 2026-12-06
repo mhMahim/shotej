@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#F0FDF4"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </radialGradient>
+    <linearGradient id="spinach" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="60%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#14532D"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="120" cy="164" rx="54" ry="10" fill="#14532D" opacity="0.12"/>
+  <path d="M108 156 L112 96 M118 158 L120 78 M128 158 L128 88 M134 156 L138 102" stroke="#22C55E" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="103" y="136" width="34" height="8" rx="4" fill="#15803D"/>
+  <path d="M112 98 C76 94 56 64 68 42 C86 34 114 56 116 90 Z" fill="url(#spinach)"/>
+  <path d="M120 84 C102 50 112 24 130 22 C148 34 146 66 126 88 Z" fill="url(#spinach)"/>
+  <path d="M128 92 C146 58 176 46 186 64 C182 88 156 104 130 98 Z" fill="url(#spinach)"/>
+  <path d="M108 114 C72 118 52 100 58 80 C76 74 102 88 110 110 Z" fill="#16A34A"/>
+  <path d="M132 114 C160 100 186 102 186 120 C172 134 146 130 132 118 Z" fill="#15803D"/>
+  <path d="M76 50 L110 90 M128 32 L123 80 M174 70 L134 92" stroke="#BBF7D0" stroke-width="1.8" stroke-opacity="0.5" stroke-linecap="round"/>
+</svg>

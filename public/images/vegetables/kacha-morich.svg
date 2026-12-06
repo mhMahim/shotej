@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#F0FDF4"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </radialGradient>
+    <linearGradient id="chilli1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="55%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="120" cy="158" rx="68" ry="11" fill="#14532D" opacity="0.12"/>
+  <!-- Chilli 1 -->
+  <path d="M72 44 C76 34 82 32 86 36 C82 42 80 48 80 54" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M72 50 C88 48 96 64 90 92 C84 118 68 142 48 150 C44 152 40 148 44 142 C58 124 64 100 66 76 C67 62 66 52 72 50 Z" fill="url(#chilli1)"/>
+  <!-- Chilli 2 (center hero) -->
+  <path d="M122 36 C126 24 134 22 138 26 C133 32 130 40 130 46" stroke="#166534" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M118 44 C138 42 146 60 138 92 C130 124 112 148 90 156 C85 158 82 153 86 146 C102 126 110 98 112 72 C113 58 111 46 118 44 Z" fill="url(#chilli1)"/>
+  <path d="M123 56 C127 74 123 102 110 128" stroke="#BBF7D0" stroke-width="2.5" stroke-opacity="0.5" stroke-linecap="round"/>
+  <!-- Chilli 3 -->
+  <path d="M168 56 C174 46 182 44 184 48 C180 54 176 60 174 66" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M162 62 C180 62 186 80 176 108 C166 134 148 150 128 156 C124 157 122 152 126 146 C142 128 150 104 154 82 C156 70 156 62 162 62 Z" fill="url(#chilli1)"/>
+</svg>

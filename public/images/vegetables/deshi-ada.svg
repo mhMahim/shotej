@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FEFCE8"/>
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="ginger" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5D08A"/>
+      <stop offset="55%" stop-color="#D9A04E"/>
+      <stop offset="100%" stop-color="#A16B27"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <ellipse cx="122" cy="156" rx="74" ry="12" fill="#78350F" opacity="0.14"/>
+  <!-- Ginger root body -->
+  <path d="M52 126 C40 112 48 92 68 92 C74 74 96 66 112 78 C120 56 146 50 158 68 C166 80 158 94 166 98 C184 94 198 112 188 130 C178 146 154 146 140 138 C128 150 102 154 84 144 C68 148 58 138 52 126 Z" fill="url(#ginger)"/>
+  <!-- Segment rings -->
+  <path d="M74 95 C80 110 78 128 72 138" stroke="#925D1E" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <path d="M114 82 C122 98 120 120 112 138" stroke="#925D1E" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <path d="M156 96 C158 112 152 126 142 136" stroke="#925D1E" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <!-- Cut slice -->
+  <ellipse cx="174" cy="144" rx="20" ry="13" transform="rotate(-12 174 144)" fill="#FDE68A" stroke="#CA8A35" stroke-width="3"/>
+  <ellipse cx="174" cy="144" rx="13" ry="8" transform="rotate(-12 174 144)" fill="#FEF3C7"/>
+  <!-- Sprout tip -->
+  <path d="M138 56 C140 46 146 42 152 44 C150 52 146 56 138 56 Z" fill="#84CC16"/>
+</svg>
