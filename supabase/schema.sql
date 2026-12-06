@@ -592,6 +592,31 @@ CREATE POLICY "Admins can delete order items"
   ON public.order_items FOR DELETE
   USING (public.is_admin());
 
+-- Explicit table, sequence, and function privileges for Supabase Data API roles
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+
+GRANT SELECT, INSERT, UPDATE ON public.profiles TO authenticated;
+GRANT ALL ON public.profiles TO service_role;
+
+GRANT SELECT ON public.categories TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.categories TO authenticated;
+GRANT ALL ON public.categories TO service_role;
+
+GRANT SELECT ON public.products TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.products TO authenticated;
+GRANT ALL ON public.products TO service_role;
+
+GRANT SELECT, INSERT ON public.orders TO anon, authenticated;
+GRANT UPDATE, DELETE ON public.orders TO authenticated;
+GRANT ALL ON public.orders TO service_role;
+
+GRANT SELECT, INSERT ON public.order_items TO anon, authenticated;
+GRANT UPDATE, DELETE ON public.order_items TO authenticated;
+GRANT ALL ON public.order_items TO service_role;
+
+GRANT USAGE, SELECT ON SEQUENCE public.order_number_seq TO anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.is_admin() TO anon, authenticated, service_role;
+
 -- =============================================================================
 -- 5. SUPABASE STORAGE BUCKET (`product-images`)
 -- =============================================================================

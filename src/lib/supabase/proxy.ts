@@ -52,13 +52,21 @@ export async function updateSessionAndProtectRoutes(request: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
 
-    const { data: profile } = await supabase
+    const { data: profile, error: profileError } = await supabase
       .from("profiles")
       .select("role")
       .eq("id", user.id)
       .maybeSingle();
 
-    if (profile?.role !== "admin") {
+    if (profileError) {
+      const { data: isAdminRpc } = await supabase.rpc("is_admin");
+      if (isAdminRpc !== true) {
+        const homeUrl = request.nextUrl.clone();
+        homeUrl.pathname = "/";
+        homeUrl.searchParams.set("auth_error", "db_permissions");
+        return NextResponse.redirect(homeUrl);
+      }
+    } else if (profile?.role !== "admin") {
       const homeUrl = request.nextUrl.clone();
       homeUrl.pathname = "/";
       homeUrl.searchParams.set("auth_error", "admin_required");
