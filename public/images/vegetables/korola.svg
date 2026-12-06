@@ -10,7 +10,7 @@
       <stop offset="100%" stop-color="#14532D"/>
     </linearGradient>
   </defs>
-  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <rect width="240" height="200" rx="24" fill="#FFFFFF"/>
   <ellipse cx="122" cy="160" rx="70" ry="11" fill="#14532D" opacity="0.12"/>
   <!-- Back Korola -->
   <path d="M116 48 C134 38 158 58 172 92 C184 120 176 144 162 146 C146 148 128 122 116 90 C106 64 108 52 116 48 Z" fill="#15803D"/>

@@ -22,6 +22,7 @@ import {
   normalizeBDPhone,
 } from "@/lib/constants";
 import { formatBDT, formatDateBD } from "@/lib/format";
+import { formatWeightAmount } from "@/lib/pack-options";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import type { Order, Profile } from "@/types/database";
 
@@ -286,7 +287,13 @@ export function AccountClient({
                     <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-2.5">
                       <span className="text-xs text-slate-600">
                         {(order.order_items ?? [])
-                          .map((i) => `${i.quantity}× ${i.product_name}`)
+                          .map(
+                            (i) =>
+                              `${formatWeightAmount(
+                                i.unit_label,
+                                Number(i.quantity)
+                              )} ${i.product_name}`
+                          )
                           .slice(0, 3)
                           .join(", ")}
                         {(order.order_items?.length ?? 0) > 3

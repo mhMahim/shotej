@@ -5,7 +5,7 @@
       <stop offset="100%" stop-color="#DCFCE7"/>
     </radialGradient>
   </defs>
-  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <rect width="240" height="200" rx="24" fill="#FFFFFF"/>
   <ellipse cx="120" cy="164" rx="54" ry="10" fill="#14532D" opacity="0.12"/>
   <!-- Stems -->
   <path d="M108 158 L106 88 M118 158 L118 72 M128 158 L132 82 M136 156 L144 98" stroke="#4ADE80" stroke-width="3.5" stroke-linecap="round"/>

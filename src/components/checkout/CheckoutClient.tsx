@@ -27,6 +27,7 @@ import {
   normalizeBDPhone,
 } from "@/lib/constants";
 import { formatBDT } from "@/lib/format";
+import { formatWeightAmount } from "@/lib/pack-options";
 import type { Profile } from "@/types/database";
 
 interface ConfirmedOrder {
@@ -504,8 +505,8 @@ export function CheckoutClient({
                             {item.name}
                           </p>
                           <p className="text-xs text-slate-500">
-                            {item.quantity} × {item.unitLabel} (
-                            {formatBDT(item.effectivePrice)})
+                            {formatWeightAmount(item.unitLabel, item.quantity)} (
+                            {formatBDT(item.effectivePrice)} / {item.unitLabel})
                           </p>
                         </div>
                       </div>

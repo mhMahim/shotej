@@ -10,7 +10,7 @@
       <stop offset="100%" stop-color="#15803D"/>
     </linearGradient>
   </defs>
-  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <rect width="240" height="200" rx="24" fill="#FFFFFF"/>
   <ellipse cx="120" cy="158" rx="68" ry="11" fill="#14532D" opacity="0.12"/>
   <!-- Chilli 1 -->
   <path d="M72 44 C76 34 82 32 86 36 C82 42 80 48 80 54" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>

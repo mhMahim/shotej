@@ -22,6 +22,7 @@ import {
   normalizeBDPhone,
 } from "@/lib/constants";
 import { formatBDT, formatDateBD } from "@/lib/format";
+import { formatWeightAmount } from "@/lib/pack-options";
 import type { Order, Profile } from "@/types/database";
 
 export function TrackOrderClient({
@@ -320,7 +321,7 @@ export function TrackOrderClient({
                           {item.unit_label}
                         </td>
                         <td className="px-4 py-2.5 text-right font-semibold text-slate-700">
-                          {item.quantity}
+                          {formatWeightAmount(item.unit_label, Number(item.quantity))}
                         </td>
                         <td className="px-4 py-2.5 text-right font-bold text-slate-900">
                           {formatBDT(item.total_price)}

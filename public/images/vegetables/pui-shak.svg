@@ -10,7 +10,7 @@
       <stop offset="100%" stop-color="#166534"/>
     </radialGradient>
   </defs>
-  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <rect width="240" height="200" rx="24" fill="#FFFFFF"/>
   <ellipse cx="120" cy="162" rx="60" ry="10" fill="#14532D" opacity="0.12"/>
   <!-- Thick succulent vine stems -->
   <path d="M74 148 C96 122 114 96 146 58" stroke="#22C55E" stroke-width="8" stroke-linecap="round"/>

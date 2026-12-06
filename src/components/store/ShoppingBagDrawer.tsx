@@ -16,6 +16,11 @@ import {
 import { useCart } from "@/context/CartContext";
 import { FREE_DELIVERY_THRESHOLD } from "@/lib/constants";
 import { formatBDT } from "@/lib/format";
+import {
+  formatWeightAmount,
+  getPackConfig,
+  roundQty,
+} from "@/lib/pack-options";
 
 export function ShoppingBagDrawer() {
   const {
@@ -145,17 +150,23 @@ export function ShoppingBagDrawer() {
                 const hasDiscount =
                   item.discountPrice !== null &&
                   item.discountPrice < item.price;
+                const packStep =
+                  getPackConfig(item.unitLabel).options[0]?.multiplier ?? 1;
+                const weightText = formatWeightAmount(
+                  item.unitLabel,
+                  item.quantity
+                );
 
                 return (
                   <li key={item.productId} className="flex gap-3 py-3.5">
-                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-50">
+                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-white">
                       <Image
                         src={item.imageUrl || "/images/vegetables/lal-alu.svg"}
                         alt={item.name}
                         fill
                         unoptimized
                         sizes="64px"
-                        className="object-cover"
+                        className="object-contain p-1"
                       />
                     </div>
 
@@ -166,7 +177,7 @@ export function ShoppingBagDrawer() {
                             {item.name}
                           </h4>
                           <p className="mt-0.5 text-xs text-slate-500">
-                            {item.unitLabel}
+                            {formatBDT(item.effectivePrice)} / {item.unitLabel}
                             {item.weightTolerance
                               ? ` (${item.weightTolerance})`
                               : ""}
@@ -184,30 +195,36 @@ export function ShoppingBagDrawer() {
 
                       <div className="mt-2 flex items-center justify-between">
                         {/* Stepper */}
-                        <div className="inline-flex items-center rounded-lg border border-emerald-200 bg-[#F8FAFC]">
+                        <div className="inline-flex items-center rounded-full border border-[#16A34A]/40 bg-[#DCFCE7]/50">
                           <button
                             type="button"
                             onClick={() =>
-                              updateQuantity(item.productId, item.quantity - 1)
+                              updateQuantity(
+                                item.productId,
+                                roundQty(item.quantity - packStep)
+                              )
                             }
-                            className="flex h-7 w-7 items-center justify-center rounded-l-lg text-[#15803D] transition hover:bg-[#DCFCE7]"
+                            className="flex h-7 w-7 items-center justify-center rounded-l-full text-[#15803D] transition hover:bg-[#16A34A] hover:text-white"
                             aria-label={`Decrease ${item.name} quantity`}
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
-                          <span className="min-w-[2rem] text-center text-xs font-bold text-slate-900">
-                            {item.quantity}
+                          <span className="min-w-[3.75rem] px-1.5 text-center text-xs font-extrabold text-[#15803D]">
+                            {weightText}
                           </span>
                           <button
                             type="button"
                             onClick={() =>
-                              updateQuantity(item.productId, item.quantity + 1)
+                              updateQuantity(
+                                item.productId,
+                                roundQty(item.quantity + packStep)
+                              )
                             }
                             disabled={
                               item.stockQuantity > 0 &&
                               item.quantity >= item.stockQuantity
                             }
-                            className="flex h-7 w-7 items-center justify-center rounded-r-lg text-[#15803D] transition hover:bg-[#DCFCE7] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="flex h-7 w-7 items-center justify-center rounded-r-full text-[#15803D] transition hover:bg-[#16A34A] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                             aria-label={`Increase ${item.name} quantity`}
                           >
                             <Plus className="h-3.5 w-3.5" />

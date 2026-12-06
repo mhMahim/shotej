@@ -10,7 +10,7 @@
       <stop offset="100%" stop-color="#166534"/>
     </linearGradient>
   </defs>
-  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <rect width="240" height="200" rx="24" fill="#FFFFFF"/>
   <ellipse cx="122" cy="158" rx="74" ry="11" fill="#14532D" opacity="0.12"/>
   <!-- Cucumber 1 -->
   <rect x="48" y="64" width="136" height="36" rx="18" transform="rotate(-14 116 82)" fill="url(#cuc)"/>

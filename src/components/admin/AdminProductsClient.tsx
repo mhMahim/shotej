@@ -158,7 +158,7 @@ export function AdminProductsClient({
     const priceNum = Number(draft.price);
     const discountNum =
       draft.discount_price.trim() === "" ? null : Number(draft.discount_price);
-    const stockNum = Math.floor(Number(draft.stock_quantity));
+    const stockNum = Math.round(Number(draft.stock_quantity) * 100) / 100;
 
     if (!Number.isFinite(priceNum) || priceNum < 0) {
       setBanner({ type: "error", text: `Invalid regular price for ${p.name}.` });
@@ -312,7 +312,7 @@ export function AdminProductsClient({
       formState.discount_price.trim() === ""
         ? null
         : Number(formState.discount_price);
-    const stockNum = Math.floor(Number(formState.stock_quantity));
+    const stockNum = Math.round(Number(formState.stock_quantity) * 100) / 100;
     const finalSlug = slugify(formState.slug || formState.name);
 
     if (!formState.name.trim() || !finalSlug) {
@@ -592,6 +592,7 @@ export function AdminProductsClient({
                       <div className="flex items-center gap-1.5">
                         <input
                           type="number"
+                          step="0.25"
                           min="0"
                           value={draft.stock_quantity}
                           onChange={(e) =>
@@ -873,6 +874,7 @@ export function AdminProductsClient({
                   </label>
                   <input
                     type="number"
+                    step="0.25"
                     min="0"
                     required
                     value={formState.stock_quantity}

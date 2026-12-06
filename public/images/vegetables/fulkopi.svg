@@ -10,7 +10,7 @@
       <stop offset="100%" stop-color="#E2E8F0"/>
     </radialGradient>
   </defs>
-  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <rect width="240" height="200" rx="24" fill="#FFFFFF"/>
   <ellipse cx="120" cy="162" rx="68" ry="11" fill="#0F172A" opacity="0.1"/>
   <!-- Outer green wrapper leaves -->
   <path d="M62 118 C46 94 56 64 78 66 L94 146 C76 144 68 134 62 118 Z" fill="#16A34A"/>

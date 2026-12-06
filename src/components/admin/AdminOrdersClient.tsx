@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { ORDER_STATUS_META } from "@/lib/constants";
 import { formatBDT, formatDateBD } from "@/lib/format";
+import { formatWeightAmount } from "@/lib/pack-options";
 import type { Order, OrderStatus } from "@/types/database";
 
 const ALL_STATUSES: OrderStatus[] = [
@@ -398,10 +399,15 @@ export function AdminOrdersClient({
                                   : "text-slate-900"
                               }`}
                             >
-                              {item.quantity}x {item.unit_label} {item.product_name}
+                              {formatWeightAmount(
+                                item.unit_label,
+                                Number(item.quantity)
+                              )}{" "}
+                              — {item.product_name}
                             </p>
                             <p className="text-xs text-slate-500">
-                              {formatBDT(item.unit_price)} each
+                              {item.quantity} × {item.unit_label} @{" "}
+                              {formatBDT(item.unit_price)}
                             </p>
                           </div>
                         </div>

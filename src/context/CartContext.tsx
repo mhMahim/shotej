@@ -13,6 +13,7 @@ import {
   FREE_DELIVERY_THRESHOLD,
   STANDARD_DELIVERY_FEE,
 } from "@/lib/constants";
+import { roundMoney, roundQty } from "@/lib/pack-options";
 import type { CartItem, Product } from "@/types/database";
 
 const CART_STORAGE_KEY = "shotej_cart_items_v1";
@@ -46,7 +47,6 @@ const CartContext = createContext<CartContextValue | undefined>(undefined);
 const EMPTY_ITEMS: CartItem[] = [];
 const DEFAULT_AREA: string = DHAKA_DELIVERY_AREAS[0];
 
-// External store listeners for localStorage-backed state (React 19 SSR safe)
 const storeListeners = new Set<() => void>();
 let cachedItemsRaw: string | null = null;
 let cachedItemsParsed: CartItem[] = EMPTY_ITEMS;
@@ -181,16 +181,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [isBagOpen, setIsBagOpen] = useState(false);
 
   const addItem = useCallback((product: Product, quantity = 1) => {
-    if (product.stock_quantity <= 0 || quantity <= 0) return;
+    const cleanStep = roundQty(quantity);
+    if (product.stock_quantity <= 0 || cleanStep <= 0) return;
 
     const prev = getItemsSnapshot();
     const existing = prev.find((i) => i.productId === product.id);
     const effectivePrice = getEffectivePrice(product);
 
     if (existing) {
-      const nextQty = Math.min(
-        product.stock_quantity,
-        existing.quantity + quantity
+      const nextQty = roundQty(
+        Math.min(product.stock_quantity, existing.quantity + cleanStep)
       );
       writeItemsStorage(
         prev.map((i) =>
@@ -226,22 +226,23 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         effectivePrice,
         imageUrl: product.image_url,
         stockQuantity: product.stock_quantity,
-        quantity: Math.min(product.stock_quantity, quantity),
+        quantity: roundQty(Math.min(product.stock_quantity, cleanStep)),
       },
     ]);
   }, []);
 
   const updateQuantity = useCallback((productId: string, quantity: number) => {
     const prev = getItemsSnapshot();
-    if (quantity <= 0) {
+    const cleanQty = roundQty(quantity);
+    if (cleanQty <= 0) {
       writeItemsStorage(prev.filter((i) => i.productId !== productId));
       return;
     }
     writeItemsStorage(
       prev.map((i) => {
         if (i.productId !== productId) return i;
-        const maxQty = i.stockQuantity > 0 ? i.stockQuantity : quantity;
-        return { ...i, quantity: Math.min(maxQty, quantity) };
+        const maxQty = i.stockQuantity > 0 ? i.stockQuantity : cleanQty;
+        return { ...i, quantity: roundQty(Math.min(maxQty, cleanQty)) };
       })
     );
   }, []);
@@ -278,7 +279,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           effectivePrice,
           imageUrl: fresh.image_url,
           stockQuantity: fresh.stock_quantity,
-          quantity: Math.min(item.quantity, fresh.stock_quantity),
+          quantity: roundQty(Math.min(item.quantity, fresh.stock_quantity)),
         };
       })
       .filter((item): item is CartItem => item !== null);
@@ -303,10 +304,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   );
 
   const metrics = useMemo(() => {
-    const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
-    const subtotal = items.reduce(
-      (sum, i) => sum + i.effectivePrice * i.quantity,
-      0
+    const itemCount = items.length;
+    const subtotal = roundMoney(
+      items.reduce((sum, i) => sum + i.effectivePrice * i.quantity, 0)
     );
     const deliveryFee =
       subtotal === 0
@@ -314,10 +314,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         : subtotal >= FREE_DELIVERY_THRESHOLD
         ? 0
         : STANDARD_DELIVERY_FEE;
-    const totalAmount = subtotal + deliveryFee;
-    const amountForFreeDelivery = Math.max(
-      0,
-      FREE_DELIVERY_THRESHOLD - subtotal
+    const totalAmount = roundMoney(subtotal + deliveryFee);
+    const amountForFreeDelivery = roundMoney(
+      Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal)
     );
     const freeDeliveryProgress = Math.min(
       100,

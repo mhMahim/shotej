@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isValidBDPhone, normalizeBDPhone } from "@/lib/constants";
+import { roundQty } from "@/lib/pack-options";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -95,7 +96,7 @@ export async function POST(request: Request) {
 
   const rpcItems = items.map((item) => ({
     product_id: item.productId,
-    quantity: Math.floor(Number(item.quantity)),
+    quantity: roundQty(Number(item.quantity)),
   }));
 
   const { data, error } = await supabase.rpc("place_cod_order", {

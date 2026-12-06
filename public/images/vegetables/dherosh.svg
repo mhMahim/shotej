@@ -10,7 +10,7 @@
       <stop offset="100%" stop-color="#365314"/>
     </linearGradient>
   </defs>
-  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <rect width="240" height="200" rx="24" fill="#FFFFFF"/>
   <ellipse cx="120" cy="160" rx="70" ry="10" fill="#365314" opacity="0.12"/>
   <!-- Pod 1 -->
   <path d="M72 42 L84 44 L76 146 C74 152 68 152 68 144 L64 56 Z" fill="url(#okra)"/>

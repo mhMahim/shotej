@@ -10,7 +10,7 @@
       <stop offset="100%" stop-color="#A16B27"/>
     </linearGradient>
   </defs>
-  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <rect width="240" height="200" rx="24" fill="#FFFFFF"/>
   <ellipse cx="122" cy="156" rx="74" ry="12" fill="#78350F" opacity="0.14"/>
   <!-- Ginger root body -->
   <path d="M52 126 C40 112 48 92 68 92 C74 74 96 66 112 78 C120 56 146 50 158 68 C166 80 158 94 166 98 C184 94 198 112 188 130 C178 146 154 146 140 138 C128 150 102 154 84 144 C68 148 58 138 52 126 Z" fill="url(#ginger)"/>

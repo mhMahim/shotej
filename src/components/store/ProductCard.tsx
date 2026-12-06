@@ -1,9 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { Minus, Plus, Scale, ShoppingBag, Sparkles, X } from "lucide-react";
+import { ChevronDown, Minus, Plus, Scale, Sparkles, X } from "lucide-react";
 import { getEffectivePrice, useCart } from "@/context/CartContext";
 import { formatBDT } from "@/lib/format";
+import {
+  formatWeightAmount,
+  getPackConfig,
+  roundQty,
+} from "@/lib/pack-options";
 import type { Product } from "@/types/database";
 
 interface ProductCardProps {
@@ -14,6 +20,11 @@ interface ProductCardProps {
 export function ProductCard({ product, onQuickView }: ProductCardProps) {
   const { addItem, updateQuantity, getItemQuantity, isHydrated } = useCart();
 
+  const packConfig = getPackConfig(product.unit_label);
+  const [selectedMultiplier, setSelectedMultiplier] = useState<number>(
+    packConfig.defaultMultiplier
+  );
+
   const qtyInBag = isHydrated ? getItemQuantity(product.id) : 0;
   const isOutOfStock = product.stock_quantity <= 0;
   const isLowStock = product.stock_quantity > 0 && product.stock_quantity < 10;
@@ -22,19 +33,42 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
   const hasDiscount = effectivePrice < product.price;
   const savings = hasDiscount ? product.price - effectivePrice : 0;
 
+  const activeStep = selectedMultiplier;
+  const bagDisplayLabel = formatWeightAmount(product.unit_label, qtyInBag);
+
   return (
     <article
-      className={`group flex flex-col justify-between overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
+      className={`group relative flex flex-col justify-between rounded-xl border bg-white px-3.5 pb-4 pt-3 transition-all duration-200 ${
         isOutOfStock
           ? "border-slate-200/80 opacity-85"
           : "border-slate-200/90 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
       }`}
     >
-      {/* Top Visual & Badges */}
-      <div>
+      {/* Top-left Discount Pill (when discounted) */}
+      {hasDiscount && !isOutOfStock && (
+        <span className="absolute left-2.5 top-2.5 z-10 rounded-md bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+          Save {formatBDT(savings)}
+        </span>
+      )}
+
+      {/* Top-right Badge ("Fresh Today" or "Out of Stock") */}
+      <div className="absolute right-2.5 top-2.5 z-10">
+        {isOutOfStock ? (
+          <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+            Out of Stock
+          </span>
+        ) : product.is_fresh_today ? (
+          <span className="inline-flex items-center gap-1 rounded-md bg-[#16A34A] px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+            Fresh Today
+          </span>
+        ) : null}
+      </div>
+
+      {/* Top Visual + Centered Info */}
+      <div className="flex flex-col items-center">
         <div
           onClick={() => onQuickView?.(product)}
-          className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-50"
+          className="relative mt-2 aspect-[4/3] w-full cursor-pointer overflow-hidden bg-white"
         >
           <Image
             src={product.image_url || "/images/vegetables/lal-alu.svg"}
@@ -42,69 +76,28 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             fill
             unoptimized
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-            className={`object-cover transition-transform duration-300 ${
-              isOutOfStock ? "grayscale-[35%]" : "group-hover:scale-105"
+            className={`object-contain p-1 transition-transform duration-300 ${
+              isOutOfStock ? "grayscale-[40%]" : "group-hover:scale-105"
             }`}
           />
-
-          {/* Top-left Badges */}
-          <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1">
-            {product.is_fresh_today && !isOutOfStock && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7]/95 px-2 py-0.5 text-[10px] font-bold text-[#15803D] shadow-xs backdrop-blur-xs">
-                <Sparkles className="h-3 w-3 text-[#16A34A]" />
-                Fresh Today
-              </span>
-            )}
-            {hasDiscount && !isOutOfStock && (
-              <span className="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
-                Save {formatBDT(savings)}
-              </span>
-            )}
-          </div>
-
-          {/* Out of Stock Overlay */}
-          {isOutOfStock && (
-            <div className="absolute inset-0 flex items-center justify-center bg-slate-900/35 backdrop-blur-[1px]">
-              <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-rose-700 shadow-sm">
-                Out of Stock
-              </span>
-            </div>
-          )}
         </div>
 
-        {/* Details */}
-        <div className="p-3 pb-2">
-          <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
-              <Scale className="h-3 w-3 text-[#16A34A]" />
-              {product.unit_label}
-            </span>
-            {product.weight_tolerance && (
-              <span className="text-[11px] font-medium text-slate-400">
-                {product.weight_tolerance}
-              </span>
-            )}
-          </div>
+        {/* Italic Delivery Tag */}
+        <p className="mt-1 text-center text-[11px] italic text-slate-500">
+          Delivery 1–2 hours
+        </p>
 
-          <h3
-            onClick={() => onQuickView?.(product)}
-            className="line-clamp-2 min-h-[2.5rem] cursor-pointer text-sm font-bold leading-snug text-slate-900 transition group-hover:text-[#15803D]"
-          >
-            {product.name}
-          </h3>
+        {/* Centered Title */}
+        <h3
+          onClick={() => onQuickView?.(product)}
+          className="mt-1 line-clamp-2 min-h-[2.4rem] cursor-pointer text-center text-[13.5px] font-bold leading-snug text-slate-900 transition group-hover:text-[#15803D]"
+        >
+          {product.name}
+        </h3>
 
-          {isLowStock && (
-            <p className="mt-1 text-[11px] font-semibold text-amber-700">
-              Only {product.stock_quantity} left today
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* Price & Add to Bag / Morphing Quantity Stepper */}
-      <div className="px-3 pb-3 pt-1">
-        <div className="mb-2.5 flex items-baseline gap-2">
-          <span className="text-base font-extrabold text-slate-900 sm:text-lg">
+        {/* Centered Price + Per Unit + Min/Tolerance */}
+        <div className="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-0.5 text-center">
+          <span className="text-lg font-extrabold text-[#16A34A]">
             {formatBDT(effectivePrice)}
           </span>
           {hasDiscount && (
@@ -112,46 +105,86 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               {formatBDT(product.price)}
             </span>
           )}
+          <span className="text-xs text-slate-500">
+            {packConfig.perUnitLabel}
+          </span>
+          {(packConfig.minLabel || product.weight_tolerance) && (
+            <span className="text-xs font-medium text-slate-800">
+              ({packConfig.minLabel || product.weight_tolerance})
+            </span>
+          )}
         </div>
 
+        {isLowStock && (
+          <p className="mt-1 text-center text-[11px] font-semibold text-amber-700">
+            Only {product.stock_quantity} left today
+          </p>
+        )}
+      </div>
+
+      {/* Bottom Weight Selector Dropdown + Morphing Pill CTA */}
+      <div className="mt-3 flex flex-col items-center gap-2.5">
+        {/* Centered Weight / Pack Selector */}
+        <div className="relative inline-flex items-center">
+          <select
+            value={selectedMultiplier}
+            disabled={isOutOfStock}
+            onChange={(e) => setSelectedMultiplier(Number(e.target.value))}
+            aria-label={`Select pack weight for ${product.name}`}
+            className="h-8 min-w-[92px] cursor-pointer appearance-none rounded-md border border-slate-200 bg-white pl-3 pr-7 text-center text-xs font-medium text-slate-700 shadow-xs transition hover:border-emerald-300 focus:border-[#16A34A] focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+          >
+            {packConfig.options.map((opt) => (
+              <option key={opt.label} value={opt.multiplier}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+        </div>
+
+        {/* Pill Add to Bag / Morphing In-Bag Weight Stepper */}
         {isOutOfStock ? (
           <button
             type="button"
             disabled
-            className="flex h-9 w-full cursor-not-allowed items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-semibold text-slate-400"
+            className="flex h-9 w-full cursor-not-allowed items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-xs font-semibold text-slate-400"
           >
             Out of Stock
           </button>
         ) : qtyInBag === 0 ? (
           <button
             type="button"
-            onClick={() => addItem(product, 1)}
-            className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-3 text-xs font-bold text-white shadow-xs transition hover:bg-[#15803D] active:scale-[0.98]"
+            onClick={() => addItem(product, activeStep)}
+            className="flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-[#16A34A] px-4 text-xs font-bold text-white shadow-xs transition hover:bg-[#15803D] active:scale-[0.98]"
           >
-            <ShoppingBag className="h-3.5 w-3.5" />
+            <Plus className="h-3.5 w-3.5 stroke-[2.75]" />
             <span>Add to Bag</span>
           </button>
         ) : (
-          <div className="flex h-9 w-full items-center justify-between overflow-hidden rounded-xl border border-[#16A34A] bg-[#DCFCE7]/50">
+          <div className="flex h-9 w-full items-center justify-between overflow-hidden rounded-full border border-[#16A34A] bg-[#DCFCE7] text-[#15803D] shadow-xs">
             <button
               type="button"
-              onClick={() => updateQuantity(product.id, qtyInBag - 1)}
-              className="flex h-full w-10 items-center justify-center bg-[#16A34A] text-white transition hover:bg-[#15803D]"
-              aria-label={`Remove one ${product.name}`}
+              onClick={() =>
+                updateQuantity(product.id, roundQty(qtyInBag - activeStep))
+              }
+              className="flex h-full w-10 items-center justify-center border-r border-[#16A34A]/25 text-[#15803D] transition hover:bg-[#16A34A] hover:text-white"
+              aria-label={`Decrease ${product.name} in bag`}
             >
-              <Minus className="h-3.5 w-3.5" />
+              <Minus className="h-3.5 w-3.5 stroke-[2.75]" />
             </button>
-            <span className="text-xs font-extrabold text-[#15803D]">
-              {qtyInBag} in bag
+            <span className="truncate px-1 text-center text-xs font-extrabold text-[#15803D]">
+              {bagDisplayLabel} in Bag
             </span>
             <button
               type="button"
-              onClick={() => updateQuantity(product.id, qtyInBag + 1)}
+              onClick={() =>
+                updateQuantity(product.id, roundQty(qtyInBag + activeStep))
+              }
               disabled={qtyInBag >= product.stock_quantity}
-              className="flex h-full w-10 items-center justify-center bg-[#16A34A] text-white transition hover:bg-[#15803D] disabled:cursor-not-allowed disabled:opacity-45"
-              aria-label={`Add one more ${product.name}`}
+              className="flex h-full w-10 items-center justify-center border-l border-[#16A34A]/25 text-[#15803D] transition hover:bg-[#16A34A] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+              aria-label={`Increase ${product.name} in bag`}
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-3.5 w-3.5 stroke-[2.75]" />
             </button>
           </div>
         )}
@@ -173,6 +206,8 @@ export function ProductQuickViewModal({
 
   if (!product) return null;
 
+  const packConfig = getPackConfig(product.unit_label);
+  const step = packConfig.defaultMultiplier;
   const qtyInBag = getItemQuantity(product.id);
   const isOutOfStock = product.stock_quantity <= 0;
   const effectivePrice = getEffectivePrice(product);
@@ -199,18 +234,18 @@ export function ProductQuickViewModal({
           <X className="h-4 w-4" />
         </button>
 
-        <div className="relative aspect-[16/10] w-full bg-slate-50">
+        <div className="relative aspect-[16/10] w-full bg-white">
           <Image
             src={product.image_url || "/images/vegetables/lal-alu.svg"}
             alt={product.name}
             fill
             unoptimized
             sizes="(max-width: 640px) 100vw, 512px"
-            className="object-cover"
+            className="object-contain p-4"
           />
         </div>
 
-        <div className="space-y-3 p-5 sm:p-6">
+        <div className="space-y-3 border-t border-slate-100 p-5 sm:p-6">
           <div className="flex flex-wrap items-center gap-2">
             {categoryName && (
               <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
@@ -230,7 +265,7 @@ export function ProductQuickViewModal({
           </h2>
 
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-2xl font-extrabold text-[#15803D]">
+            <span className="text-2xl font-extrabold text-[#16A34A]">
               {formatBDT(effectivePrice)}
             </span>
             {hasDiscount && (
@@ -253,7 +288,7 @@ export function ProductQuickViewModal({
           <p className="text-xs font-medium text-slate-500">
             {isOutOfStock
               ? "Currently out of stock for today's slot."
-              : `In stock: ${product.stock_quantity} units available • 100% Cash on Delivery`}
+              : `In stock: ${product.stock_quantity} (${product.unit_label} units) • Delivery in 1–2 hours • 100% Cash on Delivery`}
           </p>
 
           <div className="flex items-center gap-3 pt-2">
@@ -261,37 +296,41 @@ export function ProductQuickViewModal({
               <button
                 type="button"
                 disabled
-                className="flex-1 cursor-not-allowed rounded-xl bg-slate-100 py-3 text-sm font-semibold text-slate-400"
+                className="flex-1 cursor-not-allowed rounded-full bg-slate-100 py-3 text-sm font-semibold text-slate-400"
               >
                 Out of Stock
               </button>
             ) : qtyInBag === 0 ? (
               <button
                 type="button"
-                onClick={() => addItem(product, 1)}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#16A34A] py-3 text-sm font-bold text-white transition hover:bg-[#15803D]"
+                onClick={() => addItem(product, step)}
+                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#16A34A] py-3 text-sm font-bold text-white transition hover:bg-[#15803D]"
               >
-                <ShoppingBag className="h-4 w-4" />
-                Add to Bag
+                <Plus className="h-4 w-4" />
+                Add {product.unit_label} to Bag
               </button>
             ) : (
               <>
-                <div className="flex h-11 items-center overflow-hidden rounded-xl border border-[#16A34A] bg-[#DCFCE7]/40">
+                <div className="flex h-11 items-center overflow-hidden rounded-full border border-[#16A34A] bg-[#DCFCE7]">
                   <button
                     type="button"
-                    onClick={() => updateQuantity(product.id, qtyInBag - 1)}
-                    className="flex h-full w-11 items-center justify-center bg-[#16A34A] text-white hover:bg-[#15803D]"
+                    onClick={() =>
+                      updateQuantity(product.id, roundQty(qtyInBag - step))
+                    }
+                    className="flex h-full w-11 items-center justify-center text-[#15803D] hover:bg-[#16A34A] hover:text-white"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
                   <span className="px-4 text-sm font-extrabold text-[#15803D]">
-                    {qtyInBag}
+                    {formatWeightAmount(product.unit_label, qtyInBag)}
                   </span>
                   <button
                     type="button"
-                    onClick={() => updateQuantity(product.id, qtyInBag + 1)}
+                    onClick={() =>
+                      updateQuantity(product.id, roundQty(qtyInBag + step))
+                    }
                     disabled={qtyInBag >= product.stock_quantity}
-                    className="flex h-full w-11 items-center justify-center bg-[#16A34A] text-white hover:bg-[#15803D] disabled:opacity-45"
+                    className="flex h-full w-11 items-center justify-center text-[#15803D] hover:bg-[#16A34A] hover:text-white disabled:opacity-45"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -302,7 +341,7 @@ export function ProductQuickViewModal({
                     onClose();
                     openBag();
                   }}
-                  className="flex-1 rounded-xl bg-[#15803D] py-3 text-sm font-bold text-white transition hover:bg-emerald-900"
+                  className="flex-1 rounded-full bg-[#16A34A] py-3 text-sm font-bold text-white transition hover:bg-[#15803D]"
                 >
                   View Bag
                 </button>

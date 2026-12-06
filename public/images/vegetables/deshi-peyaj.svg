@@ -15,7 +15,7 @@
       <stop offset="100%" stop-color="#881337"/>
     </radialGradient>
   </defs>
-  <rect width="240" height="200" rx="24" fill="url(#bg)"/>
+  <rect width="240" height="200" rx="24" fill="#FFFFFF"/>
   <ellipse cx="122" cy="158" rx="70" ry="12" fill="#881337" opacity="0.14"/>
   <!-- Back onion -->
   <path d="M150 56 C152 44 156 38 158 34 C160 40 163 46 162 56 C183 66 196 90 192 115 C188 139 167 152 146 150 C126 148 112 132 112 108 C112 84 128 65 150 56 Z" fill="url(#onion1)"/>
